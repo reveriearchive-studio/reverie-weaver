@@ -107,7 +107,7 @@ p { margin: 0 0 1em; }
 
 .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
 /* Grid children may shrink below their content, so a wide phone strip scrolls instead of widening the page. */
-.hero-grid > *, .feature-grid > *, .grim-top > *, .notes > *, .plan-grid > *, .doc > *, .spread > * { min-width: 0; }
+.hero-grid > *, .feature-grid > *, .grim-top > *, .plan-grid > *, .doc > *, .spread > * { min-width: 0; }
 
 /* Small tracked labels: the app's masthead voice. */
 .eyebrow, .kicker {
@@ -378,15 +378,10 @@ section.block { position: relative; padding: 112px 0; }
 #grimoire .chapter-head h2 { color: var(--parch); }
 .grim-top { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 76px); align-items: center; }
 .grim-copy p { max-width: 520px; color: var(--fg-2); font-size: 20px; line-height: 1.5; }
-.grim-copy .signal { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--gold); font: italic 22px/1.35 var(--serif); }
 .grim-stage { position: relative; min-height: 640px; display: grid; place-items: center; }
 .grim-stage .orbit { width: min(600px, 118%); }
 .grim-stage .spark.s1 { left: 3%; top: 7%; }
 .grim-stage .spark.s3 { right: 1%; bottom: 14%; }
-.duo { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: min(560px, 100%); align-items: center; }
-.duo .phone { width: 100%; border-width: 7px; border-radius: 40px; }
-.duo .phone:first-child { rotate: -3deg; translate: 0 -22px; }
-.duo .phone:last-child { rotate: 3deg; translate: 0 26px; }
 
 .grim-block { margin-top: 104px; }
 .grim-block > h3 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.05; color: var(--parch); }
@@ -428,12 +423,9 @@ html:not(.js) .cstar .face { position: relative; inset: auto; transform: none; p
 .levels-line .node { display: grid; place-items: center; width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 50%; background: var(--night-1); position: relative; }
 .levels-line svg { display: block; color: var(--gold); filter: drop-shadow(0 0 8px rgba(226, 181, 73, .6)); }
 .levels-line b { display: block; font: 700 11px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--parch); }
-.levels-line span { display: block; margin-top: 6px; font: 500 14px/1.3 var(--serif); color: var(--parch-3); }
-.beyond { margin: 34px 0 0; color: var(--fg-3); font: italic 18px/1.5 var(--serif); }
-.beyond strong { color: var(--gold); font-style: normal; font-weight: 600; letter-spacing: .02em; }
 
-/* the notes: one found, the rest sealed */
-.notes { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+/* the first note */
+.notes { max-width: 720px; }
 .note-open {
   position: relative; padding: 30px 30px 26px; background: var(--parch); color: #2B2B2B;
   border: 1px dashed rgba(123, 90, 63, .65); box-shadow: 12px 16px 30px rgba(0, 0, 0, .4); rotate: -1deg;
@@ -443,12 +435,6 @@ html:not(.js) .cstar .face { position: relative; inset: auto; transform: none; p
 .note-open p { margin: 0 0 12px; font: 400 18.5px/1.55 var(--serif); }
 .note-open blockquote { margin: 0 0 12px; padding-left: 16px; border-left: 3px solid rgba(123, 90, 63, .5); font-style: italic; }
 .note-open .unsigned { color: #6B5A48; font-size: 16px; }
-.sealed-list { display: grid; gap: 12px; }
-.note-sealed { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: linear-gradient(180deg, #121A30, var(--night-3)); border: 1px solid rgba(226, 181, 73, .4); }
-.seal { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #3B2A0A; background: radial-gradient(circle at 35% 30%, #F2D98A, #C79B2E 70%); box-shadow: 0 0 14px rgba(226, 181, 73, .35); }
-.seal svg { width: 20px; height: 20px; }
-.note-sealed b { display: block; font: 700 16px/1.25 var(--serif); color: var(--parch); }
-.note-sealed div > span { display: block; margin-top: 3px; font: 600 9.5px/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
 
 /* ───────── Private ───────── */
 .private { text-align: center; }
@@ -556,12 +542,6 @@ table.facts th { width: 30%; font: 700 11px/1.5 var(--sans); letter-spacing: .13
 table.facts tr:last-child th, table.facts tr:last-child td { border-bottom: 1px solid var(--line); }
 table.facts td { color: var(--fg-2); overflow-wrap: anywhere; }
 
-.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 22px 0; }
-.swatch { border: 1px solid var(--line); background: var(--card); border-radius: 10px; overflow: hidden; }
-.swatch i { display: block; height: 72px; }
-.swatch span { display: block; padding: 10px 12px 12px; font: 500 11.5px/1.5 var(--mono); letter-spacing: .04em; color: var(--ink-2); }
-.swatch b { display: block; font: 700 11px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
-
 .assets { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 16px; margin: 22px 0; }
 .asset { padding: 12px 12px 14px; text-align: center; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .asset img { display: block; margin: 0 auto 12px; border-radius: 10px; max-height: 300px; width: auto; }
@@ -569,13 +549,6 @@ table.facts td { color: var(--fg-2); overflow-wrap: anywhere; }
 .asset a { display: block; font: 700 10px/1.5 var(--sans); letter-spacing: .13em; text-transform: uppercase; color: var(--bronze); }
 .asset small { display: block; margin-top: 3px; color: var(--muted); font: 500 12px/1.4 var(--mono); }
 
-.dodont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 22px 0; }
-.dodont > div { padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-.dodont h3 { margin: 0 0 10px; font-size: 22px; }
-.dodont ul { margin: 0; padding-left: 20px; }
-.dodont li { font-size: 17px; line-height: 1.5; }
-.dodont .yes { border-top: 4px solid var(--sage); }
-.dodont .no { border-top: 4px solid #C98C7B; }
 
 .copyblock { margin: 14px 0; padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gold-deep); border-radius: 4px; }
 .copyblock .kicker { display: block; margin-bottom: 8px; }
@@ -652,8 +625,6 @@ details.qa .answer p { margin: 0 0 12px; }
   .mail { border-color: var(--gold); color: var(--gold); }
   .mail:hover { background: var(--gold); color: #1A1405; }
   .asset a { color: var(--gold); }
-  .swatch span, .swatch b { color: var(--ink-2); }
-  .swatch b { color: var(--ink); }
   .night .button.ink { background: transparent; color: var(--gold); border-color: var(--gold-dim); }
   .closing .button.ink { background: var(--night-1); border-color: var(--night-1); color: var(--gold); }
 }
@@ -666,17 +637,16 @@ details.qa .answer p { margin: 0 0 12px; }
   .stage { min-height: 600px; }
   .spread { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; gap: 24px; }
   .spread .tarot:nth-child(2) { margin-top: 0; }
-  .feature-grid, .feature-grid.flip, .grim-top, .notes, .plan-grid { grid-template-columns: 1fr; gap: 40px; }
+  .feature-grid, .feature-grid.flip, .grim-top, .plan-grid { grid-template-columns: 1fr; gap: 40px; }
   .feature-grid.flip > :first-child { order: 0; }
   .showcase { min-height: 540px; }
   .grim-stage { min-height: 560px; }
   .levels-line { grid-template-columns: 1fr; gap: 0; }
   .levels-line::before { left: 22px; right: auto; top: 20px; bottom: 20px; width: 1px; height: auto; background: linear-gradient(180deg, transparent, var(--gold-dim) 8%, var(--gold-dim) 92%, transparent); }
   .levels-line li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; align-items: center; text-align: left; padding: 10px 0; }
-  .levels-line .node { grid-row: 1 / span 2; margin: 0; width: 44px; height: 44px; }
+  .levels-line .node { margin: 0; width: 44px; height: 44px; }
   .doc { grid-template-columns: 1fr; gap: 28px; padding-top: 44px; }
   .toc { position: static; }
-  .dodont { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
   body { font-size: 17px; }
@@ -703,11 +673,31 @@ details.qa .answer p { margin: 0 0 12px; }
   .paper-note { max-width: 190px; padding: 14px 16px; bottom: 30px; }
   .paper-note p { font-size: 15.5px; }
   .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .duo { gap: 10px; }
   .plan { padding: 28px 22px 24px; }
   .steps > li { padding-left: 0; padding-top: 58px; }
   .steps > li::before { top: 0; }
 }
+
+/* ───────── Home: headings beside their picture, and the Grimoire's own cards ───────── */
+.interlude { padding: 150px 0 110px; }
+.closing h2 { margin-bottom: 32px; }
+.quiet p.lead { font-size: 23px; }
+.grim-copy > p, .spread .tarot p { text-wrap: balance; }
+.beside { margin-bottom: 30px; grid-template-columns: 1fr; gap: 16px; }
+.beside h2 { font-size: clamp(36px, 4vw, 54px); text-wrap: balance; }
+.beside .eyebrow { font-size: 11px; line-height: 1.4; color: var(--accent); margin-bottom: 6px; }
+.beside .whisper { font-size: 19px; color: var(--fg-3); }
+.grim-block .levels-line { margin-top: 34px; }
+.isle .phone { position: relative; }
+.isle .phone::after { content: ""; position: absolute; left: 35.5%; top: 2.3%; width: 29%; height: 3%; border-radius: 99px; background: #000; }
+.grim-cards { position: relative; width: 100%; min-height: 640px; display: grid; place-items: center; }
+.grim-cards .phone { position: relative; z-index: 3; width: min(250px, 43%); }
+.grim-card { position: absolute; width: min(192px, 31.5%); border-radius: 17px; filter: drop-shadow(0 22px 28px rgba(0, 0, 0, .55)); }
+.grim-card.r1 { left: -1%; top: 8%; rotate: -9deg; z-index: 2; }
+.grim-card.r2 { right: -1%; top: 20%; rotate: 8deg; z-index: 2; }
+.grim-card.r3 { left: 0; bottom: 8%; rotate: 6deg; z-index: 1; }
+@media (max-width: 980px) { .grim-cards { min-height: 600px; max-width: 520px; margin: 0 auto; } }
+@media (max-width: 520px) { .grim-cards { min-height: 500px; } }
 
 @media print {
   body::before, .thread-top, .rail, .ticker, .stars, .spark, .orbit, .fan { display: none !important; }
