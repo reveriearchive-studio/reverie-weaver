@@ -1,6 +1,6 @@
 # Reverie Weaver: website
 
-The marketing, support and privacy pages for Reverie Weaver, a habit and focus app for your scattered days, on iPhone and iPad, published by Reverie Archive.
+The marketing, support and privacy pages for Reverie Weaver, a habit and focus app for your scattered days, on iPhone, iPad and Apple Watch, published by Reverie Archive.
 
 - `index.html`: the landing page
 - `guide.html`: the Gentle Guide

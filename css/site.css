@@ -542,13 +542,6 @@ table.facts th { width: 30%; font: 700 11px/1.5 var(--sans); letter-spacing: .13
 table.facts tr:last-child th, table.facts tr:last-child td { border-bottom: 1px solid var(--line); }
 table.facts td { color: var(--fg-2); overflow-wrap: anywhere; }
 
-.assets { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 16px; margin: 22px 0; }
-.asset { padding: 12px 12px 14px; text-align: center; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-.asset img { display: block; margin: 0 auto 12px; border-radius: 10px; max-height: 300px; width: auto; }
-.asset .icon-img { border-radius: 22%; }
-.asset a { display: block; font: 700 10px/1.5 var(--sans); letter-spacing: .13em; text-transform: uppercase; color: var(--bronze); }
-.asset small { display: block; margin-top: 3px; color: var(--muted); font: 500 12px/1.4 var(--mono); }
-
 
 .copyblock { margin: 14px 0; padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gold-deep); border-radius: 4px; }
 .copyblock .kicker { display: block; margin-bottom: 8px; }
@@ -624,7 +617,6 @@ details.qa .answer p { margin: 0 0 12px; }
   .button.ink { background: var(--gold); border-color: var(--gold); color: #1A1405; }
   .mail { border-color: var(--gold); color: var(--gold); }
   .mail:hover { background: var(--gold); color: #1A1405; }
-  .asset a { color: var(--gold); }
   .night .button.ink { background: transparent; color: var(--gold); border-color: var(--gold-dim); }
   .closing .button.ink { background: var(--night-1); border-color: var(--night-1); color: var(--gold); }
 }
@@ -703,4 +695,24 @@ details.qa .answer p { margin: 0 0 12px; }
   body::before, .thread-top, .rail, .ticker, .stars, .spark, .orbit, .fan { display: none !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; }
   .night, .closing { background: none !important; color: #111 !important; }
+}
+
+/* ───────── Home: Apple Watch ───────── */
+.wrist { text-align: center; }
+.wrist-head h2 { margin: 10px 0 0; font-size: clamp(36px, 4.6vw, 62px); line-height: 1; text-wrap: balance; }
+.wrist-head .lead { margin: 18px auto 0; max-width: 540px; color: var(--fg-2); font-size: 22px; line-height: 1.45; text-wrap: balance; }
+.watches { display: flex; justify-content: center; align-items: center; gap: clamp(26px, 5vw, 68px); margin-top: 60px; }
+.watch {
+  position: relative; margin: 0; width: min(196px, 27%); padding: 9px; border-radius: 25% / 21.5%;
+  background: linear-gradient(150deg, #4A4C55, #1B1C21 45%, #101115);
+  box-shadow: 0 0 0 1px rgba(226, 181, 73, .3), 0 28px 46px rgba(0, 0, 0, .5);
+}
+.watch.big { width: min(248px, 36%); }
+.watch img { display: block; width: 100%; border-radius: 21% / 17.6%; background: #000; }
+.watch::after { content: ""; position: absolute; right: -6px; top: 25%; width: 6px; height: 17%; border-radius: 0 4px 4px 0; background: linear-gradient(180deg, #5B5D66, #26272C); }
+@media (max-width: 520px) {
+  .watches { gap: 14px; margin-top: 44px; }
+  .watch { width: 28%; padding: 5px; }
+  .watch.big { width: 37%; }
+  .watch::after { right: -4px; width: 4px; }
 }
